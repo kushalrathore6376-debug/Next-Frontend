@@ -2,26 +2,24 @@ import PageShell from '@/components/PageShell';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 
-const INFO = [
-  {
-    label: 'Email',
-    value: 'info@tracexero.com',
-    href: 'mailto:info@tracexero.com',
-    icon: (<><path d="M2 6h20v12H2z" /><path d="M22 6l-10 7L2 6" /></>),
-  },
-  {
-    label: 'Offices',
-    value: 'Jaipur | Noida | Faridabad | Kolkata | Gurgaon',
-    href: null,
-    icon: (<><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" /></>),
-  },
-  {
-    label: 'Response Time',
-    value: 'Usually within 1–2 business days',
-    href: null,
-    icon: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>),
-  },
+const OFFICES = ['Jaipur', 'Noida', 'Faridabad', 'Kolkata', 'Gurgaon'];
+
+const STEPS = [
+  { n: '01', title: 'Review', body: 'We read the facility, the enquiry, and who should take it.' },
+  { n: '02', title: 'Reply', body: 'A specialist comes back within 1–2 business days.' },
+  { n: '03', title: 'Next step', body: 'An assessment, a pilot, or a briefing — agreed with you.' },
 ];
+
+function Mark({ children }) {
+  return (
+    <div
+      className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
+      style={{ background: 'rgba(228,99,58,.1)', border: '1px solid rgba(228,99,58,.22)', color: 'var(--orange)' }}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
+    </div>
+  );
+}
 
 export default function ContactPage() {
   return (
@@ -34,33 +32,61 @@ export default function ContactPage() {
         accent="orange"
       />
 
-      <section className="relative py-6 sm:py-10 lg:py-[60px] pb-16 sm:pb-[110px] lg:pb-[130px] px-4 sm:px-6 lg:px-10 overflow-hidden">
+      <section className="relative py-2 sm:py-6 lg:py-8 pb-16 sm:pb-24 lg:pb-28 px-4 sm:px-6 lg:px-10 overflow-hidden">
         <div className="streak" style={{ left: '-15%', opacity: 0.2 }} />
-        <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16 relative z-[2]">
-          {/* info column */}
-          <div className="reveal-l space-y-5">
-            {INFO.map((item) => (
-              <div key={item.label} className="paper-card p-5 sm:p-6 flex items-start gap-4">
-                <div
-                  className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
-                  style={{ background: 'rgba(228,99,58,.1)', border: '1px solid rgba(228,99,58,.22)', color: 'var(--orange)' }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg>
-                </div>
-                <div>
-                  <div className="text-[11px] text-muted tracking-[.14em] uppercase mb-1.5">{item.label}</div>
-                  {item.href ? (
-                    <a href={item.href} className="text-[14px] text-ink font-light hover:text-[var(--orange)] transition-colors duration-300">{item.value}</a>
-                  ) : (
-                    <div className="text-[14px] text-ink font-light">{item.value}</div>
-                  )}
-                </div>
+        <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch relative z-[2]">
+          <div className="reveal-l h-full">
+            <aside className="paper-card contact-form h-full flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
+              <div>
+                <p className="eyebrow mb-3">Direct</p>
+                <h2 className="font-display text-[32px] sm:text-[36px] leading-[1.1] text-ink mb-3">Speak with the team</h2>
+                <p className="text-[14px] leading-[1.75] text-ink-soft font-light max-w-[36ch]">
+                  Facility assessments, pilots, and offtake. One enquiry is enough to start the conversation.
+                </p>
               </div>
-            ))}
+
+              <div>
+              <a href="mailto:info@tracexero.com" className="flex items-center gap-4 group">
+                <Mark><path d="M2 6h20v12H2z" /><path d="M22 6l-10 7L2 6" /></Mark>
+                <div>
+                  <div className="text-[11px] text-muted tracking-[.14em] uppercase mb-1">Email</div>
+                  <div className="text-[15px] text-ink font-light group-hover:text-[var(--orange)] transition-colors duration-300">info@tracexero.com</div>
+                </div>
+              </a>
+
+              <div className="mt-8">
+                <div className="flex items-center gap-4 mb-4">
+                  <Mark><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" /></Mark>
+                  <div className="text-[11px] text-muted tracking-[.14em] uppercase">Offices</div>
+                </div>
+                <ul className="flex flex-wrap gap-2">
+                  {OFFICES.map((city) => (
+                    <li key={city} className="px-3.5 py-2 rounded-full text-[13px] text-ink font-light bg-white/75 border border-[var(--line)]">
+                      {city}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              </div>
+
+              <div>
+                <div className="text-[11px] text-muted tracking-[.14em] uppercase mb-4">What happens next</div>
+                <ol className="space-y-4">
+                  {STEPS.map((step) => (
+                    <li key={step.n} className="flex gap-4 items-start">
+                      <span className="font-display text-[18px] text-[var(--orange)] leading-none pt-0.5">{step.n}</span>
+                      <div>
+                        <div className="text-[14px] text-ink">{step.title}</div>
+                        <p className="text-[13px] leading-[1.6] text-ink-soft font-light mt-0.5">{step.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </aside>
           </div>
 
-          {/* form column */}
-          <div className="reveal-r">
+          <div className="reveal-r h-full">
             <ContactForm />
           </div>
         </div>

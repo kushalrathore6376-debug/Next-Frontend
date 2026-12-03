@@ -703,6 +703,9 @@ body::after {
 .paper-card:hover::after {
   opacity: 0.9;
 }
+.paper-card.contact-form:hover {
+  transform: none;
+}
 
 .stat-card {
   background:
