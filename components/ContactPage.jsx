@@ -34,9 +34,9 @@ export default function ContactPage() {
 
       <section className="relative py-2 sm:py-6 lg:py-8 pb-16 sm:pb-24 lg:pb-28 px-4 sm:px-6 lg:px-10 overflow-hidden">
         <div className="streak" style={{ left: '-15%', opacity: 0.2 }} />
-        <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch relative z-[2]">
-          <div className="reveal-l h-full">
-            <aside className="paper-card contact-form h-full flex flex-col gap-8 p-6 sm:p-8 lg:p-10">
+        <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-start relative z-[2]">
+          <div className="reveal-l">
+            <aside className="paper-card contact-form flex flex-col gap-10 p-6 sm:p-8 lg:px-10 lg:pt-10 lg:pb-16">
               <div>
                 <p className="eyebrow mb-3">Direct</p>
                 <h2 className="font-display text-[32px] sm:text-[36px] leading-[1.1] text-ink mb-3">Speak with the team</h2>
@@ -50,7 +50,7 @@ export default function ContactPage() {
                 <Mark><path d="M2 6h20v12H2z" /><path d="M22 6l-10 7L2 6" /></Mark>
                 <div>
                   <div className="text-[11px] text-muted tracking-[.14em] uppercase mb-1">Email</div>
-                  <div className="text-[15px] text-ink font-light group-hover:text-[var(--orange)] transition-colors duration-300">info@tracexero.com</div>
+                  <div className="text-[15px] text-ink font-light break-words group-hover:text-[var(--orange)] transition-colors duration-300">info@tracexero.com</div>
                 </div>
               </a>
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
 
               <div>
                 <div className="text-[11px] text-muted tracking-[.14em] uppercase mb-4">What happens next</div>
-                <ol className="space-y-4">
+                <ol className="space-y-5">
                   {STEPS.map((step) => (
                     <li key={step.n} className="flex gap-4 items-start">
                       <span className="font-display text-[18px] text-[var(--orange)] leading-none pt-0.5">{step.n}</span>
@@ -82,11 +82,14 @@ export default function ContactPage() {
                     </li>
                   ))}
                 </ol>
+                <p className="mt-5 pt-5 border-t border-[var(--line)] text-[13px] leading-[1.7] text-ink-soft font-light">
+                  We reply by email or on the number you share.
+                </p>
               </div>
             </aside>
           </div>
 
-          <div className="reveal-r h-full">
+          <div className="reveal-r">
             <ContactForm />
           </div>
         </div>
