@@ -97,7 +97,7 @@ export default function ContactForm() {
   if (status === 'sent') {
     const first = values.name.trim().split(' ')[0] || 'there';
     return (
-      <div className="paper-card contact-form h-full p-8 sm:p-12 text-center">
+      <div className="paper-card contact-form p-8 sm:p-12 text-center">
         <span className="tick anim-breathe inline-block mb-5" style={{ background: 'var(--green)' }} />
         <p className="eyebrow mb-3">Enquiry received</p>
         <h3 className="font-display text-[32px] leading-tight text-ink mb-3">Thank you, {first}.</h3>
@@ -109,7 +109,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="paper-card contact-form relative h-full">
+    <form onSubmit={handleSubmit} className="paper-card contact-form relative h-full flex flex-col">
       <div className="px-6 sm:px-10 pt-8 sm:pt-10 pb-6 border-b border-[var(--line)]">
         <p className="eyebrow mb-3">Enquiry</p>
         <h2 className="font-display text-[32px] sm:text-[36px] leading-[1.1] text-ink mb-3">Tell us about your facility</h2>
@@ -118,7 +118,7 @@ export default function ContactForm() {
         </p>
       </div>
 
-      <div className="p-6 sm:p-10 space-y-5">
+      <div className="p-6 sm:p-10 space-y-5 flex-1 flex flex-col">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label htmlFor="name" className={LABEL_CLASS}>Name <span className="text-[var(--orange)]">*</span></label>
@@ -162,7 +162,7 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="message" className={LABEL_CLASS}>Message <span className="text-[var(--orange)]">*</span></label>
-          <textarea id="message" name="message" required rows={6} value={values.message} onChange={update('message')} className={`${FIELD_CLASS} resize-y min-h-[140px]`} placeholder="Facility, emissions, or what you'd like to explore" />
+          <textarea id="message" name="message" required rows={5} value={values.message} onChange={update('message')} className={`${FIELD_CLASS} resize-y min-h-[120px] flex-1`} placeholder="Facility, emissions, or what you'd like to explore" />
         </div>
         <input
           type="text"

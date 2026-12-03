@@ -36,7 +36,7 @@ export default function ContactPage() {
         <div className="streak" style={{ left: '-15%', opacity: 0.2 }} />
         <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch relative z-[2]">
           <div className="reveal-l h-full">
-            <aside className="paper-card contact-form h-full flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
+            <aside className="paper-card contact-form h-full flex flex-col gap-8 p-6 sm:p-8 lg:p-10">
               <div>
                 <p className="eyebrow mb-3">Direct</p>
                 <h2 className="font-display text-[32px] sm:text-[36px] leading-[1.1] text-ink mb-3">Speak with the team</h2>
