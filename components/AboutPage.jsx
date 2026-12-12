@@ -92,11 +92,6 @@ const MANAGEMENT = [
     role:"Head of Products",
     photo: "supriya",
   },
-  {
-    name: "Kirti Raj Singh Shekhawat",
-    role: "Company Finances & Growth",
-    photo: "kirti-raj-singh-shekhawat",
-  },
  
 
 ];
