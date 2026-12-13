@@ -763,6 +763,28 @@ body::after {
   background: rgba(228, 99, 58, 0.08);
   border: 1px solid rgba(228, 99, 58, 0.14);
 }
+.team-card-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: rgba(28, 27, 22, 0.04);
+  border: 1px solid var(--line);
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+.team-card-linkedin:hover {
+  color: #fff;
+  background: #0a66c2;
+  border-color: #0a66c2;
+  transform: translateY(-2px);
+}
 .team-card:hover .team-card-photo {
   transform: translateY(-3px) scale(1.04);
   box-shadow: 0 16px 34px -12px rgba(44, 122, 30, 0.5);

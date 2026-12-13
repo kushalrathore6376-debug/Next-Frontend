@@ -61,24 +61,28 @@ const LEADERSHIP = [
     role: "Founder & Chief Executive Officer",
     bio: "Extensive experience in corporate finance and global trade operations.",
     photo: "deependra-singh-shekhawat",
+    linkedin: "https://www.linkedin.com/in/deependrasinghshekhawat/",
   },
   {
     name: "Reetam Chaudhury",
     role: "Chief Technology Officer",
     bio: "Materials science and sustainability expert leading technical innovation.",
     photo: "reetam-chaudhury",
+    linkedin: "https://www.linkedin.com/in/reetamhrishichaudhury/",
   },
   {
     name: "Dr. Pramod Sharma",
     role: "Chief Innovation Officer",
     bio: "Researcher and Chemical Expert.",
     photo: "pramod-sharma",
+    linkedin: "https://www.linkedin.com/in/dr-pramod-kr-sharma-274085294/",
   },
   {
     name: "Dr. Mainak Palit",
     role: "Chief Product Officer",
     bio: "10+ Years in Experimental Condensed Matter Physics — Electron Microscopy, Cryogenics, and Low-Dimensional Materials.",
     photo: "mainak-palit",
+    linkedin: "https://www.linkedin.com/in/mainak-palit-649a5942/",
   },
 ];
 
@@ -87,13 +91,14 @@ const MANAGEMENT = [
     name: "Kushal Singh Rathore",
     role: "CCU Development",
     photo: "kushal-singh-rathore",
+    linkedin: "https://www.linkedin.com/in/kushal-rathore-b756a7183/",
   },
-  {name:"Dr. Supriya Tamta",
-    role:"Head of Products",
+  {
+    name: "Dr. Supriya Tamta",
+    role: "Head of Products",
     photo: "supriya",
+    linkedin: "https://www.linkedin.com/in/dr-supriya-tamta-858a89222/",
   },
- 
-
 ];
 
 const ADVISORY = [
@@ -101,16 +106,19 @@ const ADVISORY = [
     name: "Dr. LP Singh",
     role: "Director General, National Council for Cement & Building Materials — Govt. of India, IITR",
     photo: "lp-singh",
+    linkedin: "https://www.linkedin.com/in/l-p-singh-abb15975/",
   },
   {
     name: "Mr. Samrat Sengupta",
     role: "Director Technical, ProClime",
     photo: "samrat-sengupta",
+    linkedin: "https://www.linkedin.com/in/samratsengupta/",
   },
   {
     name: "Lt. Col. Monish Ahuja (Retd.)",
     role: "Managing Director, PRESPL",
     photo: "monish-ahuja",
+    linkedin: "https://www.linkedin.com/in/lt-col-monish-ahuja-75317423/",
   },
 ];
 
@@ -135,6 +143,19 @@ function TeamCard({ person, delayClass }) {
         <p className="text-[12px] leading-[1.65] text-ink-soft font-light mt-3 max-w-[240px]">
           {person.bio}
         </p>
+      )}
+      {person.linkedin && (
+        <a
+          href={person.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="team-card-linkedin mt-4"
+          aria-label={`${person.name} on LinkedIn`}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+        </a>
       )}
     </div>
   );
