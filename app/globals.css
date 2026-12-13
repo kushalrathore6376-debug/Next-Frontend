@@ -763,12 +763,18 @@ body::after {
   background: rgba(228, 99, 58, 0.08);
   border: 1px solid rgba(228, 99, 58, 0.14);
 }
+.team-card-social {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
 .team-card-linkedin {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  margin-top: auto;
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   font-size: 11px;
@@ -799,10 +805,19 @@ body::after {
   transform: scale(1.05);
 }
 
+@media (min-width: 640px) {
+  .team-card-social {
+    padding-top: 2rem;
+  }
+}
+
 @media (max-width: 639px) {
   .team-card-photo {
     width: 76px;
     height: 76px;
+  }
+  .team-card-social {
+    padding-top: 1.35rem;
   }
 }
 
