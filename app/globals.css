@@ -767,22 +767,28 @@ body::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding: 0.55rem 0.95rem;
   border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
   color: var(--ink-soft);
-  background: rgba(28, 27, 22, 0.04);
+  background: rgba(28, 27, 22, 0.03);
   border: 1px solid var(--line);
   transition:
-    color 0.35s ease,
-    background 0.35s ease,
-    border-color 0.35s ease,
-    transform 0.35s ease;
+    color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .team-card-linkedin:hover {
   color: #fff;
-  background: #0a66c2;
-  border-color: #0a66c2;
+  background: var(--ink);
+  border-color: var(--ink);
   transform: translateY(-2px);
 }
 .team-card:hover .team-card-photo {
